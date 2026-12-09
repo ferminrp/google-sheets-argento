@@ -92,7 +92,7 @@ Conventions:
 
 - Always `npm run build` before Jest if `src/` or `data/cedears.json` changed in this run (launch already did this).
 - Jest must go through `tests/test-wrapper.js` → `all-in-one.js`. Do not `require()` `src/*.js` as a substitute proof.
-- Pass `--coverage=false` on targeted Jest runs so `coverage/` noise is not treated as proof.
+- Pass `--coverage=false` on targeted Jest runs so `coverage/` noise is not treated as proof. The harness uses `--reporters=default` (not CLI `--verbose`) so redirected Jest 30 logs still include test titles for evidence.
 - Live market HTTP from this VM is **not** the user path for `=DOLAR()`. Unit tests mock `UrlFetchApp`. Do not call `dolarapi.com` and claim `=DOLAR("blue")` worked in Sheets.
 - Argentine Sheets locales use `;` as the argument separator (`=DOLAR("blue";"venta")`). Jest calls use JavaScript commas. Both are the same function.
 

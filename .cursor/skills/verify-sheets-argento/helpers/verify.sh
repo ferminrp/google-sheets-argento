@@ -229,7 +229,8 @@ run_jest() {
   local out="$2"
   cd "${REPO_ROOT}"
   set +e
-  npx jest "${spec}" --coverage=false --verbose >"${out}" 2>&1
+  # Jest 30: CLI --verbose in a non-TTY (redirected) run omits per-test titles; use default reporter.
+  npx jest "${spec}" --coverage=false --reporters=default >"${out}" 2>&1
   local code=$?
   set -e
   echo "jest_exit=${code}" >> "${out}"
